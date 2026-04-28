@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stock Billing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="page-bg"></div>
+    <div id="billing-banner" class="runtime-banner hidden" role="status" aria-live="polite"></div>
+
+    <main class="dashboard billing-dashboard">
+        <nav class="top-nav" aria-label="Primary navigation">
+            <a class="nav-link" href="/">Inventory Dashboard</a>
+            <a class="nav-link active" href="/billing">Billing POS</a>
+        </nav>
+
+        <section class="panel billing-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Point Of Sale</p>
+                    <h2>Create a bill and sync stock instantly</h2>
+                </div>
+                <button id="billing-refresh-button" class="secondary-btn" type="button">Refresh Items</button>
+            </div>
+
+            <form id="add-to-cart-form" class="billing-form">
+                <label>
+                    <span>Select Item</span>
+                    <select id="billing-item-select" required></select>
+                </label>
+
+                <label>
+                    <span>Quantity</span>
+                    <input id="billing-quantity-input" type="number" min="1" step="1" value="1" required>
+                </label>
+
+                <button id="billing-add-button" class="primary-btn" type="submit">Add To Cart</button>
+            </form>
+
+            <p id="billing-last-sync" class="last-updated">Waiting for inventory sync...</p>
+        </section>
+
+        <section class="panel cart-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Current Cart</p>
+                    <h2>Review before checkout</h2>
+                </div>
+            </div>
+
+            <div class="table-shell">
+                <table class="inventory-table cart-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>In Stock</th>
+                            <th>Quantity</th>
+                            <th>Remaining</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-body">
+                        <tr>
+                            <td colspan="5" class="empty-state">Your cart is empty.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-summary">
+                <article class="summary-chip">
+                    <span>Lines In Cart</span>
+                    <strong id="cart-line-count">0</strong>
+                </article>
+                <article class="summary-chip">
+                    <span>Running Total (Units)</span>
+                    <strong id="cart-total-quantity">0</strong>
+                </article>
+                <button id="checkout-button" class="primary-btn" type="button" disabled>Checkout</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../static/billing.js" defer></script>
+</body>
+</html>
